@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a3a8c">
+  <meta name="description" content="Lamarr Group: Tunatengeneza milango ya frameless, partition za maofisi, madirisha ya aluminium na tunarekebisha floor spring, patch fittings, door closer na handles. Dar es Salaam.">
+  <title>Lamarr Group | Glass & Aluminum Solutions</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="image/logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="image/logo.png">
+  <link rel="apple-touch-icon" href="image/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Mlango unaofunguka */
+    .mlango {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: flex;
+      perspective: 1500px;
+      pointer-events: none;
+      animation: ondoaMlango 0s linear 2.4s forwards;
+    }
+    .mlango-nusu {
+      position: relative;
+      flex: 1;
+      background: linear-gradient(135deg, rgba(170,220,255,.92), rgba(60,130,200,.85));
+      border: 2px solid rgba(255,255,255,.8);
+    }
+    .mlango-nusu::after {
+      content: "";
+      position: absolute;
+      top: 38%;
+      width: 10px;
+      height: 24%;
+      border-radius: 10px;
+      background: #ffd27a;
+      box-shadow: 0 4px 12px rgba(0,0,0,.35);
+    }
+    .kushoto { transform-origin: left;  animation: funguaKushoto 1.8s ease-in-out .5s forwards; }
+    .kulia   { transform-origin: right; animation: funguaKulia 1.8s ease-in-out .5s forwards; }
+    .kushoto::after { right: 18px; }
+    .kulia::after   { left: 18px; }
+    @keyframes funguaKushoto { to { transform: rotateY(-95deg); opacity: 0; } }
+    @keyframes funguaKulia   { to { transform: rotateY(95deg);  opacity: 0; } }
+    @keyframes ondoaMlango   { to { visibility: hidden; } }
+
+    /* Typewriter (maneno yanayojiandika) */
+    .neno { display: inline-block; white-space: nowrap; }
+    .herufi { opacity: 0; }
+    .herufi.on { opacity: 1; }
+    .herufi.sasa { border-right: 2px solid #ffd27a; }
+
+    /* Maandishi meusi ndani ya kadi */
+    .kadi { background: rgba(255,255,255,.94) !important; }
+    .kadi h3, .kadi h3 span, .kadi p, .kadi p span { color: #000 !important; text-shadow: none !important; }
+    .kadi h3 { font-weight: 800 !important; }
+
+    /* Instagram na Location */
+    .hero-kona {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .hero-kona a {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(6,32,79,.85);
+      border: 1px solid rgba(255,255,255,.5);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .hero-kona a:hover { border-color: #ffd27a; }
+    @media (max-width: 760px) {
+      #hero { padding-bottom: 140px; }
+      .hero-kona { left: 18px; right: 18px; }
+    }
+
+    /* Dirisha la picha (modal) */
+    .huduma li { cursor: pointer; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(6,20,48,.85);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-sanduku {
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,.25), rgba(255,255,255,.1));
+      border: 1px solid rgba(255,255,255,.5);
+      box-shadow: 0 24px 60px rgba(0,0,0,.6);
+    }
+    .modal-juu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .modal-juu h3 { font-size: 24px; font-weight: 800; color: #fff; }
+    .funga-btn {
+      background: rgba(255,255,255,.25);
+      border: 1px solid rgba(255,255,255,.5);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .funga-btn:hover { background: rgba(255,255,255,.45); }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .modal-grid img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.6);
+    }
+    .modal-chini { margin-top: 24px; text-align: center; }
+    @media (max-width: 600px) {
+      .modal-sanduku { padding: 18px; }
+      .modal-grid img { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MLANGO UNAOFUNGKA -->
+  <div class="mlango" aria-hidden="true">
+    <div class="mlango-nusu kushoto"></div>
+    <div class="mlango-nusu kulia"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#hero" class="logo">
+      <img src="image/logo.png" alt="Lamarr Group Logo" class="logo-picha">
+      <div class="logo-maandishi">
+        <span class="logo-jina">LAMARR</span>
+        <span class="logo-group">GROUP</span>
+      </div>
+    </a>
+    <!-- ujumbe wa kitufe hiki unabadilika kulingana na ukurasa (angalia script 3) -->
+    <a id="waHeader" href="https://wa.me/255767332634?text=Habari%20Lamarr%20Group%2C%20naomba%20taarifa%20zaidi%20kuhusu%20kazi%20zenu." class="kitufe" target="_blank" rel="noopener">WhatsApp</a>
+  </header>
+
+  <main>
+
+    <!-- ===== UKURASA WA KWANZA ===== -->
+    <section id="hero" class="ukurasa">
+      <div class="hero-maudhui">
+        <h1 class="kioo-kichwa" data-andika>Frameless Glass & Aluminum Solutions</h1>
+        <p class="lead" data-andika>Tunatengeneza na kufunga milango ya kisasa ya vioo, partition za maofisi, na madirisha ya aluminium kwa ubora na uimara wa hali ya juu.</p>
+
+        <ul class="huduma">
+          <li onclick="funguaPicha('frameless')">Milango ya Frameless</li>
+          <li onclick="funguaPicha('partition')">Partition za Maofisi</li>
+          <li onclick="funguaPicha('milango-alum')">Milango ya Aluminium</li>
+          <li onclick="funguaPicha('madirisha-alum')">Madirisha ya Aluminium</li>
+        </ul>
+
+        <div class="vitufe">
+          <a class="kitufe" data-wa="hero" href="https://wa.me/255767332634?text=Habari%20Lamarr%20Group%2C%20naomba%20taarifa%20zaidi%20kuhusu%20kazi%20zenu." target="_blank" rel="noopener">Tuma ujumbe WhatsApp</a>
+          <a class="kitufe kitufe-pili" href="tel:+255767332634">Piga simu</a>
+        </div>
+      </div>
+
+      <div class="hero-kona">
+        <a href="https://instagram.com" target="_blank" rel="noopener">📷 @lamarr_builderssolutiontz</a>
+        <a href="https://google.com" target="_blank" rel="noopener">📍 Lamarr Group, Mbezi Shule</a>
+      </div>
+    </section>
+
+    <!-- ===== UKURASA WA PILI: KUREKEBISHA ===== -->
+    <section id="rekebisha" class="ukurasa">
+      <div class="ukurasa-maudhui">
+        <h2 class="kioo-kichwa" data-andika>Fast, Reliable Glass & Aluminum Repair Services</h2>
+        <p class="maelezo" data-andika>Kifaa kimoja kikiharibika au kioo kikipasuka, si lazima kubadilisha mlango mzima. Tunarekebisha kazi zote hata kama hazikufungwa na sisi.</p>
+
+        <div class="kadi-zote">
+          <article class="kadi">
+            <h3 data-andika>Kubadilisha Vioo</h3>
+            <p data-andika>Vioo vya frameless, madirisha, au partition vilivyopasuka au kupata nyufa.</p>
+            <img src="image/jose1.png" alt="Kubadilisha vioo vilivyopasuka" class="kadi-picha">
+          </article>
+          <article class="kadi">
+            <h3 data-andika>Floor Spring</h3>
+            <p data-andika>Mlango unaanguka, unavuja mafuta, hauzunguki au haujirudishi.</p>
+            <img src="image/floor-spring.png" alt="Floor spring ya mlango wa kioo" class="kadi-picha">
+          </article>
+          <article class="kadi">
+            <h3 data-andika>Patch Fittings</h3>
+            <p data-andika>Bawaba za juu au chini zilizolegea, kusugua chini, au kuvunjika.</p>
+            <img src="image/Patch-fittings.png" alt="Patch fittings za frameless" class="kadi-picha">
+          </article>
+          <article class="kadi">
+            <h3 data-andika>Door Closer</h3>
+            <p data-andika>Mlango unafunga kwa kasi sana, unabamiza, au haufungi kabisa.</p>
+            <img src="image/door-closer.png" alt="Door closer ya mlango" class="kadi-picha">
+          </article>
+          <article class="kadi">
+            <h3 data-andika>Handles na Kufuli</h3>
+            <p data-andika>Vipini vilivyolegea, vilivyovunjika, au kufuli iliyokwama.</p>
+            <img src="image/handle.png" alt="Handles na kufuli za vioo" class="kadi-picha">
+          </article>
+        </div>
+
+        <div class="vitufe">
+          <a class="kitufe" data-wa="rekebisha" href="https://wa.me/255767332634?text=Habari%20Lamarr%20Group%2C%20nina%20tatizo%20la%20mlango%20wangu%2C%20naomba%20msaada." target="_blank" rel="noopener">Tuma picha ya tatizo lako</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DIRISHA LA PICHA -->
+  <div id="pichaModal" class="modal" onclick="fungaModalNje(event)">
+    <div class="modal-sanduku">
+      <div class="modal-juu">
+        <h3 id="modalKichwa">Sampuli za Kazi</h3>
+        <button class="funga-btn" onclick="fungaModal()" aria-label="Funga">&times;</button>
+      </div>
+      <div id="modalPichaZote" class="modal-grid"></div>
+      <div class="modal-chini">
+        <a id="modalWhatsApp" href="https://wa.me/255767332634" class="kitufe" target="_blank" rel="noopener">Omba Kazi Kama Hii (WhatsApp)</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================
+       SCRIPT 1: WHATSAPP (namba na ujumbe vyote hapa)
+       ============================================ -->
+  <script>
+    var WA_NAMBA = "255767332634";
+
+    var WA_UJUMBE = {
+      hero:      "Habari Lamarr Group, naomba taarifa zaidi kuhusu kazi zenu.",
+      rekebisha: "Habari Lamarr Group, nina tatizo la mlango wangu, naomba msaada."
+    };
+
+    function waLink(ujumbe) {
+      return "https://wa.me/" + WA_NAMBA + "?text=" + encodeURIComponent(ujumbe);
+    }
+
+    // vitufe vyote vyenye data-wa vinapata ujumbe wake
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      var u = WA_UJUMBE[a.getAttribute("data-wa")];
+      if (u) a.href = waLink(u);
+    });
+
+    // kitufe cha header kinabadilika kulingana na ukurasa unaoonekana
+    (function () {
+      var header = document.getElementById("waHeader");
+      var kurasa = document.querySelectorAll(".ukurasa");
+      if (!header || !kurasa.length || !("IntersectionObserver" in window)) return;
+
+      var mwonekano = {};
+      var io = new IntersectionObserver(function (orodha) {
+        orodha.forEach(function (o) { mwonekano[o.target.id] = o.intersectionRatio; });
+
+        var bora = null, juu = 0;
+        Object.keys(mwonekano).forEach(function (id) {
+          if (mwonekano[id] > juu) { juu = mwonekano[id]; bora = id; }
+        });
+        if (bora && WA_UJUMBE[bora]) header.href = waLink(WA_UJUMBE[bora]);
+      }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+      kurasa.forEach(function (k) { io.observe(k); });
+    })();
+  </script>
+
+
+  <!-- ============================================
+       SCRIPT 2: MANENO YANAYOJIANDIKA (typewriter)
+       ============================================ -->
+  <script>
+  (function () {
+    var UCHELEWESHAJI_HERO = 1600;   // ukurasa wa kwanza usubiri mlango ufunguke (milisekunde)
+
+    function tayarisha(el) {
+      var maneno = el.textContent.trim().split(/\s+/);
+      el.setAttribute("aria-label", maneno.join(" "));
+      el.textContent = "";
+      var herufi = [];
+
+      maneno.forEach(function (w, i) {
+        var n = document.createElement("span");
+        n.className = "neno";
+        n.setAttribute("aria-hidden", "true");
+        w.split("").forEach(function (c) {
+          var s = document.createElement("span");
+          s.className = "herufi";
+          s.textContent = c;
+          n.appendChild(s);
+          herufi.push(s);
+        });
+        el.appendChild(n);
+        if (i < maneno.length - 1) el.appendChild(document.createTextNode(" "));
+      });
+      el._herufi = herufi;
+    }
+
+    function andika(el) {
+      var kasi = el.matches("h1, h2") ? 60 : 25;
+      return new Promise(function (tayari) {
+        var h = el._herufi, i = 0, kabla = null;
+        (function hatua() {
+          if (kabla) kabla.classList.remove("sasa");
+          if (i >= h.length) { tayari(); return; }
+          h[i].classList.add("on", "sasa");
+          kabla = h[i];
+          i++;
+          setTimeout(hatua, kasi);
+        })();
+      });
+    }
+
+    function andikaKwaMpangilio(orodha) {
+      return orodha.reduce(function (p, e) {
+        return p.then(function () { return andika(e); });
+      }, Promise.resolve());
+    }
+
+    function endesha(ukurasa) {
+      var juu = Array.prototype.slice.call(ukurasa.querySelectorAll("[data-andika]"))
+        .filter(function (e) { return !e.closest(".kadi"); });
+
+      andikaKwaMpangilio(juu).then(function () {
+        // kadi zote zinajiandika kwa wakati mmoja
+        ukurasa.querySelectorAll(".kadi").forEach(function (k) {
+          andikaKwaMpangilio(Array.prototype.slice.call(k.querySelectorAll("[data-andika]")));
+        });
+      });
+    }
+
+    function anza() {
+      document.querySelectorAll("[data-andika]").forEach(tayarisha);
+
+      if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".ukurasa").forEach(endesha);
+        return;
+      }
+
+      var mtazamaji = new IntersectionObserver(function (orodha) {
+        orodha.forEach(function (o) {
+          if (o.isIntersecting) {
+            mtazamaji.unobserve(o.target);
+            var kuchelewa = o.target.id === "hero" ? UCHELEWESHAJI_HERO : 0;
+            setTimeout(function () { endesha(o.target); }, kuchelewa);
+          }
+        });
+      }, { threshold: 0.05 });
+
+      document.querySelectorAll(".ukurasa").forEach(function (u) {
+        mtazamaji.observe(u);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", anza);
+    } else {
+      anza();
+    }
+  })();
+  </script>
+
+
+  <!-- ============================================
+       SCRIPT 3: DIRISHA LA PICHA (modal)
+       ============================================ -->
+  <script>
+    var kaziPicha = {
+      'frameless': {
+        kichwa: 'Milango ya Frameless',
+        picha: ['image/Milango-ya-frameless1.png', 'image/Milango-ya-frameless2.png', 'image/Milango-ya-frameless3.png']
+      },
+      'partition': {
+        kichwa: 'Partition za Maofisi',
+        picha: ['image/Partition-za-maofisi1.png', 'image/Partition-za-maofisi2.png', 'image/Partition-za-maofisi3.png']
+      },
+      'milango-alum': {
+        kichwa: 'Milango ya Aluminium',
+        picha: ['image/jose1.png', 'image/background1.png']
+      },
+      'madirisha-alum': {
+        kichwa: 'Madirisha ya Aluminium',
+        picha: ['image/Madirisha-ya-aluminium.png', 'image/Madirisha-ya-aluminium1.png.jpeg']
+      }
+    };
+
+    function funguaPicha(aina) {
+      var data = kaziPicha[aina];
+      if (!data) return;
+
+      document.getElementById('modalKichwa').textContent = data.kichwa;
+
+      document.getElementById('modalWhatsApp').href = waLink(
+        "Habari Lamarr Group, nimeona sampuli za " + data.kichwa + " kwenye website yenu, nahitaji makadirio."
+      );
+
+      var grid = document.getElementById('modalPichaZote');
+      grid.innerHTML = '';
+      data.picha.forEach(function (src) {
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = data.kichwa;
+        grid.appendChild(img);
+      });
+
+      document.getElementById('pichaModal').style.display = 'flex';
+    }
+
+    function fungaModal() {
+      document.getElementById('pichaModal').style.display = 'none';
+    }
+
+    function fungaModalNje(e) {
+      if (e.target.id === 'pichaModal') fungaModal();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') fungaModal();
+    });
+  </script>
+
+</body>
+</html>

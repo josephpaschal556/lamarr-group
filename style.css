@@ -1,0 +1,922 @@
+/* =====================================
+   MISINGI YA WEBSITE
+===================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bluu: 10, 58, 140;
+  --dhahabu: #ffd27a;
+
+  /* RANGI YA WHATSAPP (KIJANI) - badilisha hapa tu ukitaka */
+  --wa-juu: #25d366;
+  --wa-chini: #128c7e;
+  --wa-kivuli: 37, 211, 102;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #0a3a8c;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--dhahabu);
+  outline-offset: 3px;
+}
+
+/* =====================================
+   HEADER - GLASS DESIGN
+===================================== */
+
+.header {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: calc(100% - 24px);
+  max-width: 1100px;
+
+  z-index: 50;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 22px;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.22),
+    rgba(255,255,255,.06)
+  );
+
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+
+  border: 1px solid rgba(255,255,255,.35);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.6),
+    0 10px 30px rgba(0,0,0,.25);
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+
+  text-decoration: none;
+  color: #fff;
+  line-height: 1;
+}
+
+.logo-picha {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--dhahabu);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+
+.logo-maandishi {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-jina {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.logo-group {
+  font-size: 12px;
+  letter-spacing: 8px;
+
+  color: var(--dhahabu);
+  margin-top: 5px;
+}
+
+/* =====================================
+   VITUFE (WHATSAPP = KIJANI)
+===================================== */
+
+.vitufe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.kitufe {
+  display: inline-block;
+
+  padding: 13px 24px;
+  border-radius: 999px;
+
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+
+  background: linear-gradient(180deg, var(--wa-juu), var(--wa-chini));
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    0 8px 22px rgba(var(--wa-kivuli), .45);
+
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.kitufe:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* KITUFE CHA PILI (Piga simu) - glass, si kijani */
+
+.kitufe-pili {
+  color: #fff;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.06)
+  );
+
+  border: 1px solid rgba(255,255,255,.55);
+
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+/* =====================================
+   MLANGO UNAOFUNGKA
+===================================== */
+
+.mlango {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  perspective: 1500px;
+  pointer-events: none;
+  animation: ondoaMlango 0s linear 2.4s forwards;
+}
+
+.mlango-nusu {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(135deg, rgba(170,220,255,.92), rgba(60,130,200,.85));
+  border: 2px solid rgba(255,255,255,.8);
+}
+
+.mlango-nusu::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  width: 10px;
+  height: 24%;
+  border-radius: 10px;
+  background: #ffd27a;
+  box-shadow: 0 4px 12px rgba(0,0,0,.35);
+}
+
+.kushoto { transform-origin: left;  animation: funguaKushoto 1.8s ease-in-out .5s forwards; }
+.kulia   { transform-origin: right; animation: funguaKulia 1.8s ease-in-out .5s forwards; }
+
+.kushoto::after { right: 18px; }
+.kulia::after   { left: 18px; }
+
+@keyframes funguaKushoto { to { transform: rotateY(-95deg); opacity: 0; } }
+@keyframes funguaKulia   { to { transform: rotateY(95deg);  opacity: 0; } }
+@keyframes ondoaMlango   { to { visibility: hidden; } }
+
+/* =====================================
+   MANENO YANAYOJIANDIKA (typewriter)
+===================================== */
+
+.neno { display: inline-block; white-space: nowrap; }
+.herufi { opacity: 0; }
+.herufi.on { opacity: 1; }
+.herufi.sasa { border-right: 2px solid #ffd27a; }
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+#hero {
+  position: relative;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  padding: 120px 24px 60px;
+
+  overflow: hidden;
+
+  background: rgb(var(--bluu));
+}
+
+/* BACKGROUND IMAGE - UPANDE WA KULIA */
+
+#hero::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 75%;
+  height: 100%;
+
+  z-index: 0;
+
+  background-image: url("image/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0,0,0,.35) 12%,
+    black 35%,
+    black 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0,0,0,.35) 12%,
+    black 35%,
+    black 100%
+  );
+}
+
+/* BLUE OVERLAY */
+
+#hero::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(var(--bluu),1) 0%,
+    rgba(var(--bluu),.98) 25%,
+    rgba(var(--bluu),.85) 42%,
+    rgba(var(--bluu),.45) 60%,
+    rgba(var(--bluu),.08) 82%,
+    rgba(var(--bluu),.02) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* HERO CONTENT */
+
+.hero-maudhui {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 0 auto;
+}
+
+.hero-maudhui > * {
+  max-width: 780px;
+}
+
+/* =====================================
+   GLASS HEADING
+===================================== */
+
+.kioo-kichwa {
+  --t: 80, 190, 255;
+
+  position: relative;
+  isolation: isolate;
+
+  display: inline-block;
+
+  margin-bottom: 20px;
+  padding: .35em .75em;
+
+  border-radius: 24px;
+
+  font-size: clamp(26px, 4.5vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+
+  color: #fff;
+
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+
+  background: linear-gradient(
+    135deg,
+    rgba(var(--t),.5),
+    rgba(255,255,255,.12) 55%,
+    rgba(var(--t),.28)
+  );
+
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  backdrop-filter: blur(18px) saturate(190%);
+
+  border: 1px solid rgba(255,255,255,.55);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 -12px 26px rgba(var(--t),.3),
+    0 20px 50px rgba(var(--t),.4),
+    0 6px 20px rgba(0,0,0,.3);
+}
+
+/* HEADING REFLECTION */
+
+.kioo-kichwa::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: -1;
+
+  left: 5%;
+  right: 5%;
+  top: 4px;
+
+  height: 45%;
+
+  border-radius: 24px 24px 60% 60% / 24px 24px 30% 30%;
+
+  background: linear-gradient(
+    rgba(255,255,255,.4),
+    rgba(255,255,255,0)
+  );
+
+  pointer-events: none;
+}
+
+/* =====================================
+   MAELEZO
+===================================== */
+
+.lead {
+  font-size: 20px;
+
+  color: rgba(255,255,255,.92);
+
+  margin-bottom: 26px;
+}
+
+/* =====================================
+   HUDUMA (vidonge)
+===================================== */
+
+.huduma {
+  list-style: none;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.huduma li {
+  cursor: pointer;
+
+  padding: 8px 16px;
+
+  border-radius: 999px;
+
+  font-weight: 600;
+  font-size: 16px;
+
+  background: rgba(255,255,255,.16);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,.4);
+
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
+
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.huduma li:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.28);
+  border-color: var(--dhahabu);
+}
+
+/* =====================================
+   INSTAGRAM NA LOCATION
+===================================== */
+
+.hero-kona {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.hero-kona a {
+  padding: 10px 16px;
+  border-radius: 999px;
+
+  background: rgba(6,32,79,.85);
+  border: 1px solid rgba(255,255,255,.5);
+
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-kona a:hover { border-color: var(--dhahabu); }
+
+/* =====================================
+   MOBILE - UKURASA WA KWANZA
+===================================== */
+
+@media (max-width: 760px) {
+
+  body { font-size: 16px; }
+
+  .logo-jina { font-size: 22px; }
+
+  #hero {
+    padding: 110px 18px 140px;
+    align-items: flex-end;
+  }
+
+  #hero::before {
+    width: 100%;
+    height: 65%;
+    top: 35%;
+
+    background-position: 70% center;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 30%,
+      black 100%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 30%,
+      black 100%
+    );
+  }
+
+  #hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--bluu),1) 0%,
+      rgba(var(--bluu),.97) 35%,
+      rgba(var(--bluu),.78) 55%,
+      rgba(var(--bluu),.25) 100%
+    );
+  }
+
+  .hero-maudhui > * { max-width: 100%; }
+
+  .hero-kona { left: 18px; right: 18px; }
+
+  .kioo-kichwa { font-size: clamp(24px, 6.5vw, 34px); }
+
+  .lead { font-size: 17px; }
+
+  .kitufe { padding: 12px 18px; }
+}
+
+/* =========================
+   PAGE 2 - TUNAREKEBISHA
+========================= */
+
+#rekebisha {
+  --t: 255, 170, 60;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  padding: 120px 24px 70px;
+  overflow: hidden;
+
+  background: #06204f;
+}
+
+/* PICHA: upande wa kulia */
+#rekebisha::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 75%;
+  height: 100%;
+  z-index: 0;
+
+  background-image: url("image/background1.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* DARK BLUE: nzito kushoto, inafifia kuelekea kulia */
+#rekebisha::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(6, 32, 79, 1)    0%,
+    rgba(6, 32, 79, 1)    25%,
+    rgba(6, 32, 79, .85)  38%,
+    rgba(6, 32, 79, .55)  52%,
+    rgba(6, 32, 79, .25)  68%,
+    rgba(6, 32, 79, .08)  85%,
+    rgba(6, 32, 79, 0)    100%
+  );
+
+  pointer-events: none;
+}
+
+/* Maudhui */
+.ukurasa-maudhui {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Kichwa */
+#rekebisha .kioo-kichwa {
+  font-size: clamp(24px, 4vw, 38px);
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+/* Maelezo */
+.maelezo {
+  font-size: 19px;
+  color: rgba(255, 255, 255, .95);
+
+  max-width: 34em;
+  margin-bottom: 32px;
+
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+}
+
+/* Kadi tano kwa mstari mmoja */
+.kadi-zote {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+/* Kadi za glass nyeupe */
+.kadi {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 240px;
+  padding: 20px 16px;
+
+  border-radius: 18px;
+
+  background: rgba(255,255,255,.94) !important;
+
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+
+  border: 1px solid rgba(255, 255, 255, .95);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, .95),
+    0 12px 35px rgba(0, 0, 0, .25);
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+/* Mng'ao wa juu wa glass */
+.kadi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), transparent);
+  pointer-events: none;
+}
+
+/* Mstari wa rangi juu ya kadi */
+.kadi::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, rgb(var(--t)), rgba(var(--t), 0));
+}
+
+/* Maandishi meusi ndani ya kadi */
+.kadi h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 18px;
+  font-weight: 800 !important;
+  margin-bottom: 8px;
+}
+
+.kadi p {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.kadi h3,
+.kadi h3 span,
+.kadi p,
+.kadi p span {
+  color: #000 !important;
+  text-shadow: none !important;
+}
+
+/* Picha ndani ya kadi */
+.kadi-picha {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 110px;
+  margin-top: 14px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(16, 36, 58, .25));
+  transition: transform .35s ease;
+}
+
+.kadi:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,1),
+    0 18px 40px rgba(0,0,0,.3);
+}
+
+.kadi:hover .kadi-picha {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+#rekebisha .vitufe { margin-top: 32px; }
+
+/* =====================================
+   DIRISHA LA PICHA (modal)
+===================================== */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  background: rgba(6,20,48,.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-sanduku {
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 26px;
+  border-radius: 24px;
+
+  background: linear-gradient(135deg, rgba(255,255,255,.25), rgba(255,255,255,.1));
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+
+.modal-juu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-juu h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.funga-btn {
+  background: rgba(255,255,255,.25);
+  border: 1px solid rgba(255,255,255,.5);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.funga-btn:hover { background: rgba(255,255,255,.45); }
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.modal-grid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.6);
+}
+
+.modal-chini {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* =====================================
+   RESPONSIVE - UKURASA WA PILI
+===================================== */
+
+/* Kompyuta ndogo na tablet kubwa */
+@media (max-width: 1100px) {
+  .kadi-zote { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  .kadi-zote { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Simu */
+@media (max-width: 600px) {
+  #rekebisha { padding: 105px 18px 50px; }
+
+  #rekebisha::before {
+    width: 100%;
+    height: 60%;
+    top: 40%;
+  }
+
+  #rekebisha::after {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 32, 79, 1)    0%,
+      rgba(6, 32, 79, .96)  40%,
+      rgba(6, 32, 79, .6)   70%,
+      rgba(6, 32, 79, .2)   100%
+    );
+  }
+
+  .kadi-zote { gap: 12px; }
+
+  .kadi {
+    min-height: 0;
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .kadi h3 { font-size: 16px; }
+  .kadi p  { font-size: 13px; }
+  .kadi-picha { height: 90px; }
+  .maelezo { font-size: 16px; }
+
+  .modal-sanduku { padding: 18px; }
+  .modal-grid img { height: 180px; }
+}
+
+/* Simu ndogo sana */
+@media (max-width: 360px) {
+  .kadi-zote { grid-template-columns: 1fr; }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html { scroll-behavior: auto; }
+
+  .kitufe,
+  .huduma li,
+  .kadi,
+  .kadi-picha {
+    transition: none;
+  }
+  /* =====================================
+   MAREKEBISHO YA VIFAA VYOTE
+===================================== */
+
+/* Simu ndogo: header isivuke ukingo */
+@media (max-width: 480px) {
+  .header { padding: 9px 12px; top: 8px; width: calc(100% - 16px); }
+  .logo { gap: 8px; }
+  .logo-picha { width: 36px; height: 36px; }
+  .logo-jina { font-size: 18px; letter-spacing: 2px; }
+  .logo-group { font-size: 10px; letter-spacing: 5px; margin-top: 3px; }
+  .header .kitufe { padding: 9px 14px; font-size: 14px; }
+
+  .huduma li { font-size: 14px; padding: 7px 12px; }
+  .vitufe { gap: 10px; }
+}
+
+/* Tablet za kati: Instagram na Location zisigongane na vitufe */
+@media (min-width: 761px) and (max-width: 1024px) {
+  #hero { padding-bottom: 130px; }
+  .hero-kona { left: 24px; right: 24px; justify-content: flex-start; }
+}
+
+/* Simu zilizolalishwa (skrini fupi) */
+@media (max-height: 520px) and (orientation: landscape) {
+  #hero,
+  #rekebisha {
+    min-height: auto;
+    padding-top: 90px;
+    padding-bottom: 40px;
+  }
+  .hero-kona { position: static; margin-top: 20px; justify-content: flex-start; }
+  .kioo-kichwa { font-size: clamp(22px, 4vw, 30px); }
+  .lead, .maelezo { font-size: 15px; margin-bottom: 16px; }
+}
+
+/* Skrini kubwa sana */
+@media (min-width: 1600px) {
+  body { font-size: 19px; }
+  .header,
+  .hero-maudhui,
+  .ukurasa-maudhui { max-width: 1320px; }
+  .kioo-kichwa { font-size: clamp(40px, 3.2vw, 56px); }
+  #rekebisha .kioo-kichwa { font-size: clamp(32px, 2.6vw, 44px); }
+  .lead { font-size: 22px; }
+  .kadi h3 { font-size: 20px; }
+  .kadi p { font-size: 15px; }
+  .kadi-picha { height: 130px; }
+}
+}
